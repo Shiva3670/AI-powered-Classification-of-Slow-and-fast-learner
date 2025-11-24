@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Detail</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-error: var(--color-red-400);
+                --color-btn-primary-text: var(--color-slate-900);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.5;
+            padding: var(--space-24);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-8);
+            background: transparent;
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+            margin-bottom: var(--space-20);
+            transition: all var(--duration-normal) var(--ease-standard);
+            font-family: var(--font-family-base);
+        }
+
+        .back-button:hover {
+            background-color: var(--color-secondary);
+            transform: translateX(-4px);
+        }
+
+        .student-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-teal-600));
+            color: var(--color-white);
+            padding: var(--space-32);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-32);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .student-header h1 {
+            color: var(--color-white);
+            margin-bottom: var(--space-12);
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .student-header-info {
+            display: flex;
+            gap: var(--space-24);
+            flex-wrap: wrap;
+            font-size: var(--font-size-base);
+            opacity: 0.95;
+        }
+
+        .student-header-info span {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-24);
+            margin-bottom: var(--space-24);
+        }
+
+        @media (max-width: 768px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+            box-shadow: var(--shadow-sm);
+            padding: var(--space-24);
+            transition: all var(--duration-normal) var(--ease-standard);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card h2 {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+            margin-bottom: var(--space-20);
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+
+        .form-label {
+            display: block;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text);
+            margin-bottom: var(--space-8);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--space-12);
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            color: var(--color-text);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-focus-ring);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-8);
+            padding: var(--space-12) var(--space-20);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            font-family: var(--font-family-base);
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            background-color: var(--color-primary-active);
+            transform: translateY(0);
+        }
+
+        .btn-delete {
+            background-color: transparent;
+            color: var(--color-error);
+            border: 1px solid var(--color-error);
+            padding: var(--space-8) var(--space-12);
+            width: auto;
+            font-size: var(--font-size-sm);
+        }
+
+        .btn-delete:hover {
+            background-color: var(--color-error);
+            color: var(--color-white);
+            transform: scale(1.05);
+        }
+
+        .btn-edit {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+            padding: var(--space-8) var(--space-12);
+            width: auto;
+            font-size: var(--font-size-sm);
+        }
+
+        .btn-edit:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            transform: scale(1.05);
+        }
+
+        .subject-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-12);
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .subject-item {
+            display: flex;
+            flex-direction: column;
+            padding: var(--space-16);
+            background-color: var(--color-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            animation: slideIn 0.4s ease-out;
+            transition: all var(--duration-normal) var(--ease-standard);
+            cursor: pointer;
+        }
+
+        .subject-item:hover {
+            background-color: var(--color-secondary-hover);
+        }
+
+        .subject-item.selected {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+        }
+
+        .subject-item.selected .subject-name,
+        .subject-item.selected .subject-marks {
+            color: var(--color-white);
+        }
+
+        .subject-name {
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text);
+            font-size: var(--font-size-base);
+        }
+
+        .subject-marks {
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            font-size: var(--font-size-xl);
+        }
+
+        .edit-form {
+            display: none;
+            margin-top: var(--space-12);
+            padding: var(--space-12);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+        }
+
+        .edit-form.show {
+            display: block;
+        }
+
+        .edit-form .form-group {
+            margin-bottom: var(--space-12);
+        }
+
+        .edit-form .form-control {
+            width: 100%;
+            margin-bottom: var(--space-8);
+        }
+
+        .edit-buttons {
+            display: flex;
+            gap: var(--space-8);
+        }
+
+        .performance-card {
+            text-align: center;
+            padding: var(--space-32);
+            background: linear-gradient(135deg, rgba(var(--color-teal-500-rgb), 0.1), rgba(var(--color-teal-500-rgb), 0.05));
+            border: 2px solid var(--color-primary);
+            border-radius: var(--radius-lg);
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        .performance-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-12);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .performance-category {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-12);
+        }
+
+        .performance-category.fast {
+            color: #10b981;
+        }
+
+        .performance-category.medium {
+            color: #f59e0b;
+        }
+
+        .performance-category.slow {
+            color: #ef4444;
+        }
+
+        .performance-description {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-top: var(--space-8);
+        }
+
+        .average-score {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            margin-top: var(--space-16);
+            margin-bottom: var(--space-8);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-32);
+            color: var(--color-text-secondary);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: var(--space-16);
+            opacity: 0.5;
+        }
+
+        .alert {
+            padding: var(--space-12);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+            font-size: var(--font-size-sm);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .alert-success {
+            background-color: rgba(var(--color-teal-500-rgb), 0.15);
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+        }
+
+        .alert-error {
+            background-color: rgba(var(--color-red-500-rgb), 0.15);
+            color: var(--color-error);
+            border: 1px solid var(--color-error);
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .subject-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-button" onclick="history.back()">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            Back to Student List
+        </button>
+
+        <div class="student-header">
+            <h1 id="studentName">Student Name</h1>
+            <div class="student-header-info">
+                <span>
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 18px; height: 18px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    <span id="studentEmail">email@example.com</span>
+                </span>
+                <span>
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 18px; height: 18px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path>
+                    </svg>
+                    <span id="studentRoll">ROLL001</span>
+                </span>
+                <span>
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 18px; height: 18px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <span id="studentCourse">Course Name</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <!-- Add Subject Form -->
+            <div class="card">
+                <h2>
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
+                    Add Subject &amp; Marks
+                </h2>
+
+                <div id="alertContainer"></div>
+
+                <form id="subjectForm">
+                    <div class="form-group">
+                        <label class="form-label">Subject Name *</label>
+                        <input type="text" id="subjectName" class="form-control" placeholder="e.g., Mathematics" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Marks (0-100) *</label>
+                        <input type="number" id="subjectMarks" class="form-control" min="0" max="100" placeholder="Enter marks" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        Add Subject
+                    </button>
+                </form>
+            </div>
+
+            <!-- Subject List -->
+            <div class="card">
+                <h2>
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                    Subjects &amp; Marks
+                </h2>
+
+                <div id="subjectList" class="subject-list">
+                    <div class="empty-state">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        <p>No subjects added yet. Add subjects and marks to track performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Card -->
+        <div class="card">
+            <h2>
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+                Performance Analysis
+            </h2>
+
+            <div class="performance-card">
+                <div class="performance-label">Learning Classification</div>
+                <div class="performance-category" id="performanceCategory">No Data</div>
+                <div class="average-score" id="averageScore">0% Average</div>
+                <div class="performance-description" id="performanceDescription">Add subjects to see performance analysis</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample student data (in real application, this would come from URL parameters or database)
+        let student = {
+            name: "John Doe",
+            email: "john.doe@example.com",
+            roll: "CS001",
+            course: "Computer Science",
+            subjects: []
+        };
+
+        let selectedSubjectIndex = null;
+
+        // Load student data from API based on URL parameter
+        async function loadStudentData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const studentId = urlParams.get('id');
+
+            if (!studentId) {
+                showAlert('No student ID provided.', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3001/api/students/${studentId}`);
+                if (response.ok) {
+                    student = await response.json();
+                    // Set default values if not present
+                    student.name = student.full_name || student.name || 'Unknown';
+                    student.email = student.email || 'N/A';
+                    student.roll = student.roll || student.id || 'N/A';
+                    student.course = student.class || student.course || 'N/A';
+                    student.subjects = student.subjects || [];
+                } else {
+                    showAlert('Failed to load student data.', 'error');
+                    return;
+                }
+            } catch (error) {
+                console.error('Error loading student data:', error);
+                showAlert('Error loading student data.', 'error');
+                return;
+            }
+
+            // Update header
+            document.getElementById('studentName').textContent = student.name;
+            document.getElementById('studentEmail').textContent = student.email;
+            document.getElementById('studentRoll').textContent = student.roll;
+            document.getElementById('studentCourse').textContent = student.course;
+
+            renderSubjects();
+            updatePerformance();
+        }
+
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+
+        function renderSubjects() {
+            const subjectList = document.getElementById('subjectList');
+
+            if (student.subjects.length === 0) {
+                subjectList.innerHTML = `
+                    <div class="empty-state">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        <p>No subjects added yet. Add subjects and marks to track performance.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            subjectList.innerHTML = student.subjects.map((subject, index) => `
+                <div class="subject-item ${selectedSubjectIndex === index ? 'selected' : ''}" onclick="selectSubject(${index})">
+                    <span class="subject-name">${subject.name}</span>
+                    <div class="subject-actions">
+                        <span class="subject-marks">${subject.marks}</span>
+                        <button class="btn btn-edit" onclick="event.stopPropagation(); toggleEditForm(${index})">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                        </button>
+                        <button class="btn btn-delete" onclick="event.stopPropagation(); deleteSubject(${index})">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+        <div class="edit-form" id="editForm-${index}" onclick="event.stopPropagation()">
+            <div class="form-group">
+                <label class="form-label">Subject Name</label>
+                <input type="text" class="form-control" id="editSubjectName-${index}" value="${subject.name}" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Marks (0-100)</label>
+                <input type="number" class="form-control" id="editSubjectMarks-${index}" value="${subject.marks}" min="0" max="100" required>
+            </div>
+            <div class="edit-buttons">
+                <button class="btn btn-primary" onclick="event.stopPropagation(); saveEdit(${index})">Save</button>
+                <button class="btn btn-delete" onclick="event.stopPropagation(); cancelEdit(${index})">Cancel</button>
+            </div>
+        </div>
+                </div>
+            `).join('');
+        }
+
+        function calculatePerformance() {
+            if (student.subjects.length === 0) {
+                return {
+                    category: 'No Data',
+                    average: 0,
+                    description: 'Add subjects to see performance analysis',
+                    categoryClass: ''
+                };
+            }
+
+            const totalMarks = student.subjects.reduce((sum, sub) => sum + parseFloat(sub.marks), 0);
+            const average = totalMarks / student.subjects.length;
+
+            let category, description, categoryClass;
+
+            if (average >= 75) {
+                category = 'Fast Learner';
+                description = 'Excellent performance! Student demonstrates strong understanding and quick grasp of concepts. Keep up the great work!';
+                categoryClass = 'fast';
+            } else if (average >= 50  && average <75) {
+                category = 'Medium Learner';
+                description = 'Good progress! Student shows steady learning pace with room for improvement. Consistent effort will lead to better results.';
+                categoryClass = 'medium';
+            } else {
+                category = 'Slow Learner';
+                description = 'Needs attention! Student may benefit from additional support and personalized learning strategies. Consider one-on-one tutoring or extra practice sessions.';
+                categoryClass = 'slow';
+            }
+
+            return {
+                category,
+                average: average.toFixed(2),
+                description,
+                categoryClass
+            };
+        }
+
+        function updatePerformance() {
+            const performance = calculatePerformance();
+
+            document.getElementById('performanceCategory').textContent = performance.category;
+            document.getElementById('performanceCategory').className = `performance-category ${performance.categoryClass}`;
+            document.getElementById('averageScore').textContent = `${performance.average}% Average`;
+            document.getElementById('performanceDescription').textContent = performance.description;
+        }
+
+        function saveStudent() {
+            localStorage.setItem('currentStudent', JSON.stringify(student));
+        }
+
+        document.getElementById('subjectForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const subjectName = document.getElementById('subjectName').value.trim();
+            const subjectMarks = parseFloat(document.getElementById('subjectMarks').value);
+
+            try {
+                const response = await fetch('http://localhost:3001/api/marks', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        studentId: student.id,
+                        subject: subjectName,
+                        marks: subjectMarks
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    student.subjects.push({
+                        id: result.id,
+                        name: subjectName,
+                        marks: subjectMarks
+                    });
+
+                    renderSubjects();
+                    updatePerformance();
+                    showAlert('Subject added successfully!', 'success');
+                    this.reset();
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to add subject', 'error');
+                }
+            } catch (error) {
+                console.error('Error adding subject:', error);
+                showAlert('Error adding subject', 'error');
+            }
+        });
+
+        async function deleteSubject(index) {
+            if (confirm(`Are you sure you want to delete ${student.subjects[index].name}?`)) {
+                try {
+                    const response = await fetch(`http://localhost:3001/api/marks/${student.subjects[index].id}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        student.subjects.splice(index, 1);
+                        renderSubjects();
+                        updatePerformance();
+                        showAlert('Subject deleted successfully!', 'success');
+                    } else {
+                        const error = await response.json();
+                        showAlert(error.error || 'Failed to delete subject', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error deleting subject:', error);
+                    showAlert('Error deleting subject', 'error');
+                }
+            }
+        }
+
+        function toggleEditForm(index) {
+            const editForm = document.getElementById(`editForm-${index}`);
+            editForm.classList.toggle('show');
+        }
+
+        async function saveEdit(index) {
+            const newName = document.getElementById(`editSubjectName-${index}`).value.trim();
+            const newMarks = parseFloat(document.getElementById(`editSubjectMarks-${index}`).value);
+
+            if (!newName || newMarks < 0 || newMarks > 100) {
+                showAlert('Please enter valid subject name and marks (0-100).', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3001/api/marks/${student.subjects[index].id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        newSubject: newName,
+                        marks: newMarks
+                    })
+                });
+
+                if (response.ok) {
+                    student.subjects[index].name = newName;
+                    student.subjects[index].marks = newMarks;
+                    renderSubjects();
+                    updatePerformance();
+                    showAlert('Subject updated successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to update subject', 'error');
+                }
+            } catch (error) {
+                console.error('Error updating subject:', error);
+                showAlert('Error updating subject', 'error');
+            }
+        }
+
+        function cancelEdit(index) {
+            const editForm = document.getElementById(`editForm-${index}`);
+            editForm.classList.remove('show');
+            // Reset values
+            document.getElementById(`editSubjectName-${index}`).value = student.subjects[index].name;
+            document.getElementById(`editSubjectMarks-${index}`).value = student.subjects[index].marks;
+        }
+
+        function selectSubject(index) {
+            selectedSubjectIndex = selectedSubjectIndex === index ? null : index;
+            renderSubjects();
+        }
+
+        // Initialize page
+        loadStudentData();
+    </script>
+</body>
+</html>

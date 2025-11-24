@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Assignment Creator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Create Form Section */
+        .create-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .create-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+            border-bottom: 3px solid #3B82F6;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3B82F6;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-create {
+            background: #3B82F6;
+            color: white;
+        }
+
+        .btn-create:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-reset {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-reset:hover {
+            background: #d0d0d0;
+        }
+
+        /* Assignments List Section */
+        .list-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .list-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+            border-bottom: 3px solid #10B981;
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter-label {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .filter-select {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #10B981;
+        }
+
+        .count-badge {
+            background: #10B981;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .empty-text {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .assignments-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .assignment-card {
+            background: #f8f9fa;
+            border-left: 4px solid #3B82F6;
+            padding: 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .assignment-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .assignment-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .assignment-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .assignment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .assignment-date {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .assignment-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-delete {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .btn-delete:hover {
+            background: #FCA5A5;
+            transform: scale(1.05);
+        }
+
+        .btn-edit {
+            background: #DBEAFE;
+            color: #2563EB;
+        }
+
+        .btn-edit:hover {
+            background: #93C5FD;
+            transform: scale(1.05);
+        }
+
+        /* Scrollbar Styling */
+        .assignments-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .assignments-container::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .assignments-container::-webkit-scrollbar-thumb {
+            background: #3B82F6;
+            border-radius: 10px;
+        }
+
+        .assignments-container::-webkit-scrollbar-thumb:hover {
+            background: #2563EB;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .notification.success {
+            background: #10B981;
+        }
+
+        .notification.error {
+            background: #EF4444;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Modal for Edit */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3B82F6;
+            padding-bottom: 10px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-save {
+            flex: 1;
+            background: #10B981;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #059669;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-cancel:hover {
+            background: #d0d0d0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .assignments-container {
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📝 Simple Assignment Creator</h1>
+            <p>Create assignments with title and description</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Create Section -->
+            <div class="create-section">
+                <h2>Create New Assignment</h2>
+
+                <form id="assignmentForm">
+                    <div class="form-group">
+                        <label for="title">Assignment Title *</label>
+                        <input type="text" id="title" placeholder="Enter assignment title..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" placeholder="Enter assignment description..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <select id="speed">
+                            <option value="all">all</option>
+                            <option value="slow">slow</option>
+                            <option value="fast">fast</option>
+                            <option value="medium">medium</option>
+                        </select>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-create" onclick="createAssignment()">
+                            ✓ Create Assignment
+                        </button>
+                        <button type="reset" class="btn-reset">
+                            ↻ Clear
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- List Section -->
+            <div class="list-section">
+                <h2>
+                    All Assignments
+                    <span class="count-badge" id="countBadge">0</span>
+                </h2>
+
+                <div class="filter-section">
+                    <label class="filter-label" for="speedFilter">Filter by Speed:</label>
+                    <select id="speedFilter" class="filter-select">
+                        <option value="all">All</option>
+                        <option value="slow">Slow</option>
+                        <option value="medium">Medium</option>
+                        <option value="fast">Fast</option>
+                    </select>
+                </div>
+
+                <div id="assignmentsList" class="assignments-container">
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <div class="empty-text">No assignments yet. Create one!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">Edit Assignment</div>
+
+            <div class="form-group">
+                <label for="editTitle">Title</label>
+                <input type="text" id="editTitle" placeholder="Enter title...">
+            </div>
+
+            <div class="form-group">
+                <label for="editDescription">Description</label>
+                <textarea id="editDescription" placeholder="Enter description..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <select id="editSpeed">
+                    <option value="all">all</option>
+                    <option value="slow">slow</option>
+                    <option value="fast">fast</option>
+                    <option value="medium">medium</option>
+                </select>
+            </div>
+
+            <div class="modal-buttons">
+                <button type="button" class="btn-save btn-small" onclick="saveEdit()">Save Changes</button>
+                <button type="button" class="btn-cancel btn-small" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============= DATA =============
+        let assignments = [];
+        let editingId = null;
+
+        // ============= INITIALIZATION =============
+        window.addEventListener('DOMContentLoaded', function() {
+            // Check if teacher is logged in
+            const teacherData = localStorage.getItem('teacher');
+            if (!teacherData) {
+                alert('Please log in first.');
+                window.location.href = '../../index.html'; // Redirect to login page
+                return;
+            }
+            loadAssignmentsFromAPI();
+            initializeFilter();
+        });
+
+        // ============= CREATE ASSIGNMENT =============
+        async function createAssignment() {
+            const title = document.getElementById('title').value.trim();
+            const description = document.getElementById('description').value.trim();
+
+            // Validation
+            if (!title) {
+                showNotification('Please enter assignment title', 'error');
+                return;
+            }
+
+            if (!description) {
+                showNotification('Please enter description', 'error');
+                return;
+            }
+
+            try {
+                // Get teacher ID from localStorage
+                const teacherData = localStorage.getItem('teacher');
+                if (!teacherData) {
+                    showNotification('Teacher data not found. Please log in again.', 'error');
+                    return;
+                }
+                const teacher = JSON.parse(teacherData);
+                const teacherId = teacher.id;
+
+                const speed = document.getElementById('speed').value;
+
+                // Send to API
+                const response = await fetch('http://localhost:3001/api/assignments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        teacherId: teacherId,
+                        title: title,
+                        description: description,
+                        speed: speed
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || 'Failed to create assignment');
+                }
+
+                // Show success
+                showNotification('✓ Assignment created successfully!', 'success');
+
+                // Reset form
+                document.getElementById('assignmentForm').reset();
+
+                // Refresh display
+                loadAssignmentsFromAPI();
+
+            } catch (error) {
+                console.error('Error creating assignment:', error);
+                showNotification('Failed to create assignment: ' + error.message, 'error');
+            }
+        }
+
+        // ============= DISPLAY ASSIGNMENTS =============
+        function displayAssignments() {
+            const container = document.getElementById('assignmentsList');
+            const countBadge = document.getElementById('countBadge');
+            const filterValue = document.getElementById('speedFilter').value;
+
+            // Filter assignments based on selected speed
+            const filteredAssignments = 
+                filterValue === 'all'
+                    ? assignments
+                    : assignments.filter(a =>
+                        (a.speed || 'all').toLowerCase() === filterValue.toLowerCase()
+                    );
+
+            // Update count
+            countBadge.textContent = filteredAssignments.length;
+
+            // Empty state
+            if (filteredAssignments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <div class="empty-text">No assignments yet. Create one!</div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Display assignments
+            container.innerHTML = filteredAssignments.map(assignment => `
+                <div class="assignment-card">
+                    <div class="assignment-title">${assignment.title}</div>
+                    <div class="assignment-description">${assignment.description}</div>
+                    <div class="assignment-footer">
+                        <div class="assignment-date">📅 ${new Date(assignment.created_at).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                        })}</div>
+                        <div class="assignment-actions">
+                            <button class="btn-edit btn-small" onclick="openEditModal('${assignment.id}')">
+                                ✏️ Edit
+                            </button>
+                            <button class="btn-delete btn-small" onclick="deleteAssignment('${assignment.id}')">
+                                🗑️ Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============= DELETE ASSIGNMENT =============
+        async function deleteAssignment(id) {
+            if (confirm('Are you sure you want to delete this assignment?')) {
+                try {
+                    const response = await fetch(`http://localhost:3001/api/assignments/${id}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (!response.ok) {
+                        const result = await response.json();
+                        throw new Error(result.error || 'Failed to delete assignment');
+                    }
+
+                    showNotification('✓ Assignment deleted', 'success');
+                    loadAssignmentsFromAPI();
+                } catch (error) {
+                    console.error('Error deleting assignment:', error);
+                    showNotification('Failed to delete assignment: ' + error.message, 'error');
+                }
+            }
+        }
+
+        // ============= EDIT ASSIGNMENT =============
+        function openEditModal(id) {
+            const assignment = assignments.find(a => a.id === id);
+
+            if (assignment) {
+                editingId = id;
+                document.getElementById('editTitle').value = assignment.title;
+                document.getElementById('editDescription').value = assignment.description;
+                document.getElementById('editSpeed').value = assignment.speed || 'all';
+                document.getElementById('editModal').classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('editModal').classList.remove('active');
+            editingId = null;
+        }
+
+        async function saveEdit() {
+            const newTitle = document.getElementById('editTitle').value.trim();
+            const newDescription = document.getElementById('editDescription').value.trim();
+
+            if (!newTitle) {
+                showNotification('Title cannot be empty', 'error');
+                return;
+            }
+
+            if (!newDescription) {
+                showNotification('Description cannot be empty', 'error');
+                return;
+            }
+
+            const newSpeed = document.getElementById('editSpeed').value;
+
+            try {
+                const response = await fetch(`http://localhost:3001/api/assignments/${editingId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        title: newTitle,
+                        description: newDescription,
+                        speed: newSpeed
+                    })
+                });
+
+                if (!response.ok) {
+                    const result = await response.json();
+                    throw new Error(result.error || 'Failed to update assignment');
+                }
+
+                showNotification('✓ Assignment updated', 'success');
+                closeModal();
+                loadAssignmentsFromAPI();
+            } catch (error) {
+                console.error('Error updating assignment:', error);
+                showNotification('Failed to update assignment: ' + error.message, 'error');
+            }
+        }
+
+        // ============= API FUNCTIONS =============
+        async function loadAssignmentsFromAPI() {
+            try {
+                const response = await fetch('http://localhost:3001/api/assignments');
+                if (!response.ok) {
+                    throw new Error('Failed to load assignments');
+                }
+                assignments = await response.json();
+                displayAssignments();
+            } catch (error) {
+                console.error('Error loading assignments:', error);
+                showNotification('Failed to load assignments', 'error');
+                assignments = [];
+                displayAssignments();
+            }
+        }
+
+        // ============= FILTER FUNCTION =============
+        function initializeFilter() {
+            const filterSelect = document.getElementById('speedFilter');
+            filterSelect.addEventListener('change', displayAssignments);
+        }
+
+        // ============= NOTIFICATIONS =============
+        function showNotification(message, type) {
+            const notif = document.createElement('div');
+            notif.className = `notification ${type}`;
+            notif.textContent = message;
+            document.body.appendChild(notif);
+
+            setTimeout(() => {
+                notif.remove();
+            }, 3000);
+        }
+
+        // Close modal on outside click
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('editModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Keyboard shortcut: ESC to close modal
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

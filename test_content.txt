@@ -1,0 +1,9 @@
+Machine learning is a subset of artificial intelligence that involves training algorithms to recognize patterns in data. It uses statistical techniques to enable computers to improve their performance on a specific task over time without being explicitly programmed.
+
+Deep learning is a type of machine learning that uses neural networks with multiple layers to process data and make predictions. It has been particularly successful in areas like image recognition, natural language processing, and speech recognition.
+
+Supervised learning requires labeled training data where the correct output is known. The algorithm learns to map inputs to outputs by minimizing the error between predicted and actual outputs.
+
+Unsupervised learning works with unlabeled data and tries to find hidden patterns or groupings in the data. Common techniques include clustering and dimensionality reduction.
+
+Reinforcement learning involves an agent learning through trial and error by interacting with an environment. The agent receives rewards or penalties based on its actions and learns to maximize cumulative rewards.
